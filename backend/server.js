@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -8,7 +7,10 @@ const rateLimit = require("express-rate-limit");
 const contactRoutes = require("./routes/contactRoutes");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
+
+// Trust Render's proxy so express-rate-limit reads client IPs correctly
+app.set("trust proxy", 1);
 
 // Rate limit contact submissions
 const contactLimiter = rateLimit({
@@ -22,24 +24,21 @@ const contactLimiter = rateLimit({
   },
 });
 
-// Allow requests from your React development server
+// Allow requests from your live site and local React dev server
 app.use(
   cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST"],
+    origin: [
+      process.env.FRONTEND_URL,
+      "https://portfolio-3-0-react-1.onrender.com",
+      "http://localhost:5173",
+    ].filter(Boolean),
+    methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type"],
   })
 );
 
-// Read JSON request bodies
 // Allow Express to read JSON request bodies
 app.use(express.json({ limit: "10kb" }));
-
-// Apply rate limiting to contact requests
-app.use("/api/contact", contactLimiter);
-
-// Connect the contact routes
-app.use("/api/contact", contactRoutes);
 
 // Test endpoint
 app.get("/api", (req, res) => {
@@ -49,11 +48,8 @@ app.get("/api", (req, res) => {
   });
 });
 
-// Apply rate limiting to contact submissions
-app.use("/api/contact", contactLimiter);
-
-// Mount the contact router
-app.use("/api/contact", contactRoutes);
+// Apply rate limiting and mount contact routes (only once)
+app.use("/api/contact", contactLimiter, contactRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {
