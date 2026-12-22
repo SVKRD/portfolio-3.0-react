@@ -1,8 +1,9 @@
-
 const express = require("express");
+const { Resend } = require("resend");
 const Contact = require("../models/Contact");
 
 const router = express.Router();
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // POST /api/contact
 router.post("/", async (req, res) => {
@@ -75,6 +76,24 @@ router.post("/", async (req, res) => {
     });
 
     await newContact.save();
+
+    // Send email notification via Resend
+    if (process.env.RESEND_API_KEY) {
+      await resend.emails.send({
+        from: "Portfolio Contact <onboarding@resend.dev>",
+        to: "vinod1996reddy@gmail.com",
+        replyTo: cleanEmail,
+        subject: `New Portfolio Message: ${cleanSubject}`,
+        html: `
+          <h2>New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${cleanName}</p>
+          <p><strong>Email:</strong> ${cleanEmail}</p>
+          <p><strong>Subject:</strong> ${cleanSubject}</p>
+          <p><strong>Message:</strong></p>
+          <p>${cleanMessage.replace(/\n/g, "<br>")}</p>
+        `,
+      });
+    }
 
     return res.status(201).json({
       status: "success",
