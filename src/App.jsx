@@ -85,8 +85,11 @@ function App() {
           <h2>Front-End Developer</h2>
           <p>I'm a passionate Web and Software Developer from Bengaluru.</p>
           <div className="home-buttons">
-            <a href="/Vinod_Kumar_S_Web_Technical_Resume.pdf" download className="home-btn">
-              Download Resume
+            <a
+            href="/Vinod_Kumar_S_Web_Technical_Resume.pdf"
+             download="Vinod_Kumar_S_Resume.pdf"
+             className="btn"
+              >Download Resume
             </a>
             <a href="#contact" className="home-btn secondary-btn">Contact Me</a>
             <a href="https://github.com/SVKRD" target="_blank" rel="noreferrer" className="home-btn secondary-btn">GitHub</a>
