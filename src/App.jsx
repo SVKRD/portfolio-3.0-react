@@ -88,7 +88,7 @@ function App() {
             <a
              href="/Vinod_Kumar_FSD_Resume.pdf"
              download="Vinod_Kumar_FSD_Resume.pdf"
-             className="btn"
+             className="home-btn primary-btn"
               >Download Resume
             </a>
             <a href="#contact" className="home-btn secondary-btn">Contact Me</a>
