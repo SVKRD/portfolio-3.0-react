@@ -86,8 +86,8 @@ function App() {
           <p>I'm a passionate Web and Software Developer from Bengaluru.</p>
           <div className="home-buttons">
             <a
-            href="/Vinod_Kumar_Resume.pdf"
-             download="Vinod_Kumar_S_Resume.pdf"
+             href="/Vinod_Kumar_FSD_Resume.pdf"
+             download="Vinod_Kumar_FSD_Resume.pdf"
              className="btn"
               >Download Resume
             </a>
