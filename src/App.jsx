@@ -87,7 +87,7 @@ function App() {
           <div className="home-buttons">
             <a
             href="/Vinod_Kumar_S_Web_Technical_Resume.pdf"
-             download="Vinod_Kumar_S_Resume.pdf"
+             download="Vinod_Kumar_Resume"
              className="btn"
               >Download Resume
             </a>
